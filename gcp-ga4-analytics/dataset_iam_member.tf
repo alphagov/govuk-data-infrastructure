@@ -6,6 +6,7 @@ locals {
     "serviceAccount:scheduled-query-runner@gds-bq-reporting.iam.gserviceaccount.com",
     "serviceAccount:scheduled-query-runner@govuk-content-data.iam.gserviceaccount.com",
     "serviceAccount:taxonomy-pipeline@govuk-publishing.iam.gserviceaccount.com",
+    "serviceAccount:service-account-20261130@govuk-publishing.iam.gserviceaccount.com",
   ]
 }
 

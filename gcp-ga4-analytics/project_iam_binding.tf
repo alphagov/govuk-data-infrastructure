@@ -55,7 +55,6 @@ resource "google_project_iam_binding" "gds_bigquery_read_access" {
   role    = google_project_iam_custom_role.gds_bigquery_read_access.name
   members = [
     "serviceAccount:govuk-content-data-ga4@govuk-content-data.iam.gserviceaccount.com",
-    "serviceAccount:govuk-looker-poc@govuk-looker-poc.iam.gserviceaccount.com",
     "serviceAccount:publishing-looker-studio-creds@govuk-publishing.iam.gserviceaccount.com",
     "serviceAccount:service-702876067064@gcp-sa-dataform.iam.gserviceaccount.com", # govuk-airflow-test: Dataform read access for pipeline testing
   ]

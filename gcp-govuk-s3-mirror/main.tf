@@ -37,7 +37,6 @@ module "managed_project" {
   project_name = "govuk-s3-mirror"
   project_owners = [
     "group:govgraph-developers@digital.cabinet-office.gov.uk",
-    "group:govuk-gcp-access@digital.cabinet-office.gov.uk",
   ]
   project_editors = [
     "serviceAccount:384988117066-compute@developer.gserviceaccount.com",

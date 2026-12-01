@@ -1,17 +1,9 @@
-# Alerts on failed Data Transfer runs. YouTube is excluded here because its "no data yet" retries count as failed runs, and is covered by data_transfer_errors instead
-module "scheduled_query_monitoring" {
-  source                          = "../modules/scheduled-query-monitoring"
-  project_id                      = "gds-social-data"
-  notification_email_address      = data.google_secret_manager_secret_version.slack_alert_channel_email_address.secret_data
-  documentation_link_display_name = "BigQuery Data Transfers"
-  documentation_link_url          = "https://console.cloud.google.com/bigquery/transfers?project=gds-social-data"
-  allow_list                      = ["69780360-0000-2299-aa83-34c7e90726ab"]
-}
-
+# Alerts on real Data Transfer errors, ignoring the "no data yet" retries the YouTube transfer logs every day
 resource "google_monitoring_alert_policy" "data_transfer_errors" {
   project      = "gds-social-data"
-  display_name = "Data Transfer error (YouTube included)"
+  display_name = "CRITICAL: Data Transfer Error"
   combiner     = "OR"
+  severity     = "CRITICAL"
 
   conditions {
     display_name = "Data Transfer logged a warning or error"
@@ -28,15 +20,21 @@ resource "google_monitoring_alert_policy" "data_transfer_errors" {
   }
 
   alert_strategy {
-    auto_close = "86400s"
     notification_rate_limit {
       period = "3600s"
     }
+    auto_close = "86400s"
   }
 
   documentation {
-    content   = "A BigQuery Data Transfer logged an error. Check the run history: https://console.cloud.google.com/bigquery/transfers?project=gds-social-data"
+    content   = "A BigQuery Data Transfer in gds-social-data logged an error. Check the transfer's run history in BigQuery > Data transfers."
     mime_type = "text/markdown"
+    subject   = "Social Data Monitoring Alert"
+
+    links {
+      display_name = "Social Media Visualisation Handover"
+      url          = "https://gov-uk.atlassian.net/wiki/spaces/GIAT/pages/5824380930/Social+Media+Visualisation+Handover"
+    }
   }
 
   notification_channels = [module.scheduled_query_monitoring.notification_channel_name]
@@ -45,8 +43,9 @@ resource "google_monitoring_alert_policy" "data_transfer_errors" {
 # Alerts when any Composer DAG run fails after its retries
 resource "google_monitoring_alert_policy" "composer_dag_run_failed" {
   project      = "gds-social-data"
-  display_name = "Composer DAG run failed"
+  display_name = "CRITICAL: Composer DAG Run Failed"
   combiner     = "OR"
+  severity     = "CRITICAL"
 
   conditions {
     display_name = "A DAG run failed"
@@ -55,14 +54,16 @@ resource "google_monitoring_alert_policy" "composer_dag_run_failed" {
       comparison      = "COMPARISON_GT"
       threshold_value = 0
       duration        = "0s"
+
+      trigger {
+        count = 1
+      }
+
       aggregations {
         alignment_period     = "3600s"
         per_series_aligner   = "ALIGN_SUM"
         cross_series_reducer = "REDUCE_SUM"
         group_by_fields      = ["resource.label.workflow_name"]
-      }
-      trigger {
-        count = 1
       }
     }
   }
@@ -72,8 +73,14 @@ resource "google_monitoring_alert_policy" "composer_dag_run_failed" {
   }
 
   documentation {
-    content   = "A social ingestion DAG failed. Check the run in Airflow: https://console.cloud.google.com/composer/environments/detail/europe-west2/social-ingestion-composer-airflow-3/monitoring?project=gds-social-data"
+    content   = "A social ingestion DAG in social-ingestion-composer-airflow-3 failed. Check the run in the Airflow UI."
     mime_type = "text/markdown"
+    subject   = "Social Data Monitoring Alert"
+
+    links {
+      display_name = "Social Media Visualisation Handover"
+      url          = "https://gov-uk.atlassian.net/wiki/spaces/GIAT/pages/5824380930/Social+Media+Visualisation+Handover"
+    }
   }
 
   notification_channels = [module.scheduled_query_monitoring.notification_channel_name]
@@ -82,8 +89,9 @@ resource "google_monitoring_alert_policy" "composer_dag_run_failed" {
 # Alerts when a Dataform workflow run ends in failure
 resource "google_monitoring_alert_policy" "dataform_run_failed" {
   project      = "gds-social-data"
-  display_name = "Dataform workflow run failed"
+  display_name = "CRITICAL: Dataform Run Failed"
   combiner     = "OR"
+  severity     = "CRITICAL"
 
   conditions {
     display_name = "Dataform workflow invocation failed"
@@ -93,15 +101,21 @@ resource "google_monitoring_alert_policy" "dataform_run_failed" {
   }
 
   alert_strategy {
-    auto_close = "86400s"
     notification_rate_limit {
       period = "3600s"
     }
+    auto_close = "86400s"
   }
 
   documentation {
-    content   = "The social-media-ingestion Dataform run failed. Check the workflow execution logs: https://console.cloud.google.com/bigquery/dataform?project=gds-social-data"
+    content   = "The social-media-ingestion Dataform run failed. Check the workflow execution logs in Dataform."
     mime_type = "text/markdown"
+    subject   = "Social Data Monitoring Alert"
+
+    links {
+      display_name = "Social Media Visualisation Handover"
+      url          = "https://gov-uk.atlassian.net/wiki/spaces/GIAT/pages/5824380930/Social+Media+Visualisation+Handover"
+    }
   }
 
   notification_channels = [module.scheduled_query_monitoring.notification_channel_name]

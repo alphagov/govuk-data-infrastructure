@@ -51,5 +51,17 @@ resource "google_secret_manager_secret_iam_member" "composer_threads_token_write
   project   = "gds-social-data"
   secret_id = "threads_long_lived_access_token"
   role      = "roles/secretmanager.secretVersionAdder"
-  member    = "serviceAccount:composer-social-ingestion@gds-social-data.iam.gserviceaccount.com"
+  member    = google_service_account.composer_social_ingestion.member
+}
+
+module "scheduled_query_monitoring" {
+  source = "../modules/scheduled-query-monitoring"
+
+  project_id                      = "gds-social-data"
+  notification_email_address      = data.google_secret_manager_secret_version.slack_alert_channel_email_address.secret_data
+  documentation_link_display_name = "Social Media Visualisation Handover"
+  documentation_link_url          = "https://gov-uk.atlassian.net/wiki/spaces/GIAT/pages/5824380930/Social+Media+Visualisation+Handover"
+  allow_list = [
+    "69780360-0000-2299-aa83-34c7e90726ab", # YouTube channel transfer, covered by data_transfer_errors in monitoring.tf
+  ]
 }

@@ -17,3 +17,11 @@ removed {
     destroy = false
   }
 }
+
+removed {
+  from = google_storage_bucket.backend
+
+  lifecycle {
+    destroy = false
+  }
+}

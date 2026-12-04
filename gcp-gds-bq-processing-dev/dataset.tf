@@ -47,3 +47,8 @@ resource "google_bigquery_dataset" "govuk_feedback_processing_stg_s" {
   dataset_id = "govuk_feedback_processing_stg_s"
   location   = "europe-west2"
 }
+
+resource "google_bigquery_dataset" "govuk_feedback_processing_assertions_v" {
+  dataset_id = "govuk_feedback_processing_assertions_v"
+  location   = "europe-west2"
+}

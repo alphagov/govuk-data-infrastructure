@@ -67,3 +67,9 @@ resource "google_project_iam_binding" "gds_log_alert_writer" {
     "group:govuk-performance-analysts@digital.cabinet-office.gov.uk"
   ]
 }
+
+resource "google_project_iam_member" "data_engineer" {
+  project = google_project.project.project_id
+  role    = module.data_engineer_custom_role.role_name
+  member  = "group:gcp-gds-data-engineers@digital.cabinet-office.gov.uk"
+}

@@ -145,3 +145,9 @@ resource "google_project_iam_custom_role" "gds_bigquery_editor" {
   role_id = "GDS_BQ_editor"
   title   = "GDS BQ editor"
 }
+
+module "data_engineer_custom_role" {
+  source = "../modules/gds-data-eng-role"
+
+  project_id = google_project.project.project_id
+}

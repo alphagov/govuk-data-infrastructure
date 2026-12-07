@@ -32,6 +32,6 @@ module "managed_project" {
 }
 
 resource "google_project" "project" {
-  name            = "Blogs-GA4-Analytics"
-  project_id      = "blogs-ga4-analytics"
+  name       = "Blogs-GA4-Analytics"
+  project_id = "blogs-ga4-analytics"
 }

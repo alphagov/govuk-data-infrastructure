@@ -20,3 +20,8 @@ terraform {
 provider "google" {
   project = "govuk-govsearch"
 }
+
+resource "google_project" "project" {
+  name            = "govuk-govsearch"
+  project_id      = "govuk-govsearch"
+}

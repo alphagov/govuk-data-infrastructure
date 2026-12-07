@@ -30,8 +30,3 @@ module "managed_project" {
   project_editors = ["group:gcp-data-infrastructure-editors@digital.cabinet-office.gov.uk", "serviceAccount:635132702097-compute@developer.gserviceaccount.com"]
   project_viewers = ["group:gcp-data-infrastructure-viewers@digital.cabinet-office.gov.uk"]
 }
-
-resource "google_project" "project" {
-  name       = "Blogs-GA4-Analytics"
-  project_id = "blogs-ga4-analytics"
-}

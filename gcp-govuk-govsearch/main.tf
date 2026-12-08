@@ -20,10 +20,3 @@ terraform {
 provider "google" {
   project = "govuk-govsearch"
 }
-
-module "managed_project" {
-  source = "../modules/gcp-project-init"
-
-  project_id   = "govuk-govsearch"
-  project_name = "govuk-govsearch"
-}

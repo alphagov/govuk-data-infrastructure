@@ -25,9 +25,3 @@ resource "google_project_iam_binding" "project_viewers" {
     "serviceAccount:data-processing@gds-bq-processing.iam.gserviceaccount.com", // Read access for processing pipeline
   ]
 }
-
-resource "google_project_iam_member" "data_engineer" {
-  project = google_project.project.project_id
-  role    = module.data_engineer_custom_role.role_name
-  member  = "group:gcp-gds-data-engineers@digital.cabinet-office.gov.uk"
-}

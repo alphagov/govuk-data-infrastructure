@@ -21,7 +21,9 @@ provider "google" {
   project = "govuk-govsearch"
 }
 
-resource "google_project" "project" {
-  name            = "govuk-govsearch"
-  project_id      = "govuk-govsearch"
+module "managed_project" {
+  source = "../modules/gcp-project-init"
+
+  project_id   = "govuk-govsearch"
+  project_name = "govuk-govsearch"
 }

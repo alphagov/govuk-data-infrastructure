@@ -20,3 +20,18 @@ terraform {
 provider "google" {
   project = "govuk-conquag-data"
 }
+
+module "managed_project" {
+  source = "../modules/gcp-project-init"
+
+  project_id   = "govuk-conquag-data"
+  project_name = "GOV-UK Conquag Data"
+
+  project_owners = ["group:gcp-data-infrastructure-owners@digital.cabinet-office.gov.uk"]
+  project_editors = [
+    "group:gcp-data-infrastructure-editors@digital.cabinet-office.gov.uk",
+    "serviceAccount:419945323196-compute@developer.gserviceaccount.com",
+    "serviceAccount:govuk-conquag-data@appspot.gserviceaccount.com",
+  ]
+  project_viewers = ["group:gcp-data-infrastructure-viewers@digital.cabinet-office.gov.uk"]
+}

@@ -1,5 +1,5 @@
 resource "google_project_iam_member" "data_engineer" {
-  project = google_project.project.project_id
+  project = "govuk-govsearch"
   role    = module.data_engineer_custom_role.role_name
   member  = "group:gcp-gds-data-engineers@digital.cabinet-office.gov.uk"
 }

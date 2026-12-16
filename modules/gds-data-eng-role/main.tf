@@ -82,6 +82,8 @@ resource "google_project_iam_custom_role" "data_engineer" {
     "bigquery.reservations.list",
     "bigquery.reservations.listFailoverDatasets",
     "bigquery.datasets.setIamPolicy",
+    "bigquery.transfers.get",
+    "bigquery.transfers.update",
 
     # Dataform
     "dataform.commentThreads.create",
@@ -390,6 +392,7 @@ resource "google_project_iam_custom_role" "data_engineer" {
     "iam.serviceAccounts.setIamPolicy",
     "iam.serviceAccounts.undelete",
     "iam.serviceAccounts.update",
+    "iam.roles.list",
 
     # logging - at least log viewer and configuration writer
     "logging.buckets.create",
@@ -532,6 +535,11 @@ resource "google_project_iam_custom_role" "data_engineer" {
     "secretmanager.versions.get",
     "secretmanager.versions.list",
 
+    # dataEngineeringAgent
+    "geminidataanalytics.locations.chat",
+    "geminidataanalytics.locations.queryData",
+    "geminidataanalytics.locations.suggestContext",
+    "geminidataanalytics.locations.useDataEngineeringAgent",
     # Workflow
     # Airflow
   ]

@@ -33,3 +33,9 @@ module "managed_project" {
   ]
   project_viewers = ["group:gcp-data-infrastructure-viewers@digital.cabinet-office.gov.uk"]
 }
+
+module "bigquery_advanced_users_custom_role" {
+  source = "../modules/bigquery-advanced-users"
+
+  project_id = module.managed_project.project.project_id
+}

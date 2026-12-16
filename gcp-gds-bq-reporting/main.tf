@@ -47,3 +47,9 @@ module "scheduled_query_monitoring" {
     "6ab4a9bc-0000-2365-82cb-fc4116923021", # Search Console GOV.UK - Daily Export Check
   ]
 }
+
+module "bigquery_advanced_users_custom_role" {
+  source = "../modules/bigquery-advanced-users"
+
+  project_id = module.managed_project.project.project_id
+}

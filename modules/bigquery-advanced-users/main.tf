@@ -288,8 +288,6 @@ resource "google_project_iam_custom_role" "bigquery_advanced_users" {
     "monitoring.alertPolicies.get",
     "monitoring.alertPolicies.list",
     "monitoring.alertPolicies.update",
-    "resourcemanager.projects.get",
-    "resourcemanager.projects.list",
     "serviceusage.services.get",
     "serviceusage.services.list",
   ]

@@ -32,7 +32,7 @@ module "gcp-gds-looker" {
   ...
   trigger_patterns = [
     "/gcp-gds-looker/**/*",
-    "/modules/scheduled-query-monitoring/**/*", <-- add this
+    "/modules/**/*", <-- add this
   ]
   ...
 }

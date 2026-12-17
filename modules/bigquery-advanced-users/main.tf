@@ -1,7 +1,7 @@
 resource "google_project_iam_custom_role" "bigquery_advanced_users" {
   project     = var.project_id
   role_id     = "bigquery_advanced_users"
-  title       = "GDS Data Engineer"
+  title       = "BigQuery Advanced Users"
   description = "These permissions allow users to perform advanced BigQuery operations. They are migrated from existing legacy roles and permissions."
 
   permissions = [

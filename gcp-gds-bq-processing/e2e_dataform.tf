@@ -1,4 +1,3 @@
-# End to End journeys (apprenticeship) Dataform pipeline
 resource "google_service_account" "ga4_e2e_processing" {
   account_id   = "ga4-e2e-processing"
   display_name = "ga4-e2e-processing"

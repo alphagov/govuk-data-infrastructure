@@ -11,44 +11,6 @@ resource "google_project_iam_custom_role" "gds_bigquery_read_access" {
   title   = "GDS BQ read access"
 }
 
-resource "google_project_iam_custom_role" "gds_bigquery_saved_query_writer" {
-  description = "Permissions to create, update and delete BigQuery saved queries"
-  permissions = [
-    "bigquery.savedqueries.create",
-    "bigquery.savedqueries.delete",
-    "bigquery.savedqueries.update",
-    "dataform.repositories.create",
-    "dataform.repositories.get",
-    "dataform.repositories.list"
-  ]
-  role_id = "GDS_BQ_saved_query_writer"
-  title   = "GDS BQ saved query writer"
-}
-
-resource "google_project_iam_custom_role" "gds_logging_alerts_writer" {
-  description = "Permissions to create, update and delete logging alerting policies"
-  permissions = [
-    "logging.logEntries.create",
-    "logging.logEntries.list",
-    "logging.logMetrics.create",
-    "logging.logMetrics.delete",
-    "logging.logMetrics.get",
-    "logging.logMetrics.list",
-    "logging.logMetrics.update",
-    "logging.notificationRules.create",
-    "logging.notificationRules.get",
-    "logging.notificationRules.list",
-    "logging.notificationRules.update",
-    "monitoring.alertPolicies.create",
-    "monitoring.alertPolicies.delete",
-    "monitoring.alertPolicies.get",
-    "monitoring.alertPolicies.list",
-    "monitoring.alertPolicies.update"
-  ]
-  role_id = "GDS_log_alert_writer"
-  title   = "GDS log alert writer"
-}
-
 resource "google_project_iam_custom_role" "gds_bigquery_user" {
   description = "Permissions to read and execute BigQuery jobs and queries"
   permissions = [

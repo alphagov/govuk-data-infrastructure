@@ -18,6 +18,12 @@ provider "google" {
   project = "ga4-analytics-352613"
 }
 
+module "bigquery_advanced_users_custom_role" {
+  source = "../modules/bigquery-advanced-users"
+
+  project_id = google_project.project.project_id
+}
+
 resource "google_project" "project" {
   name            = "GA4 Analytics"
   project_id      = "ga4-analytics-352613"

@@ -2,7 +2,7 @@ resource "google_service_account" "ga4_e2e_processing" {
   account_id   = "ga4-e2e-processing"
   display_name = "ga4-e2e-processing"
   project      = google_project.project.project_id
-  description  = "Runs the ga4-e2e-processing Dataform pipeline (alphagov/end-to-end-user-journey)"
+  description  = "Service account for the End to End journeys dataform pipeline. The pipeline will process GA4 data received from GOV Services"
 }
 
 import {

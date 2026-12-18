@@ -60,14 +60,6 @@ resource "google_project_iam_binding" "gds_bigquery_read_access" {
   ]
 }
 
-resource "google_project_iam_binding" "gds_log_alert_writer" {
-  project = google_project.project.project_id
-  role    = google_project_iam_custom_role.gds_logging_alerts_writer.name
-  members = [
-    "group:govuk-performance-analysts@digital.cabinet-office.gov.uk"
-  ]
-}
-
 resource "google_project_iam_member" "data_engineer" {
   project = google_project.project.project_id
   role    = module.data_engineer_custom_role.role_name

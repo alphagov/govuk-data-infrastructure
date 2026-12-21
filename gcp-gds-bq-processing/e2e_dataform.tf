@@ -62,11 +62,6 @@ resource "google_dataform_repository" "ga4_e2e_processing" {
   service_account = google_service_account.ga4_e2e_processing.email
 }
 
-import {
-  to = google_dataform_repository.ga4_e2e_processing
-  id = "projects/gds-bq-processing/locations/europe-west2/repositories/ga4-e2e-processing"
-}
-
 # Compiles main daily at 13:30 UTC; settings come from workflow_settings.yaml (prod)
 resource "google_dataform_repository_release_config" "ga4_e2e_processing_production" {
   provider   = google-beta

@@ -27,7 +27,11 @@ module "managed_project" {
   project_id   = "end-to-end-journeys"
   project_name = "end-to-end-journeys"
 
-  project_owners = ["group:gcp-data-infrastructure-owners@digital.cabinet-office.gov.uk"]
+  project_owners = [
+    "group:gcp-data-infrastructure-owners@digital.cabinet-office.gov.uk",
+    "user:john.byrne@digital.cabinet-office.gov.uk",
+    "user:mohamed.bazibussuri@digital.cabinet-office.gov.uk",
+  ]
   project_editors = [
     "group:gcp-data-infrastructure-editors@digital.cabinet-office.gov.uk",
     "serviceAccount:545890405086-compute@developer.gserviceaccount.com",

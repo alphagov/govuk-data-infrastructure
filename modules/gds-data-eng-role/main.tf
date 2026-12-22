@@ -206,6 +206,9 @@ resource "google_project_iam_custom_role" "data_engineer" {
     "storagetransfer.jobs.update",
     "storagetransfer.jobs.delete",
     "storagetransfer.jobs.get",
+    "storagetransfer.operations.list",
+    "storagetransfer.operations.get",
+    "storagetransfer.projects.getServiceAccount",
 
     # Cloud Run
     "recommender.locations.get",

@@ -7,7 +7,6 @@ resource "google_project_iam_custom_role" "data_engineer" {
   permissions = [
     # resourceManager
     "resourcemanager.projects.get",
-    "resourcemanager.projects.list",
     "resourcemanager.projects.getIamPolicy",
     "resourcemanager.projects.setIamPolicy",
     "resourcemanager.projects.delete",

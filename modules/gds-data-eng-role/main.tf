@@ -5,6 +5,16 @@ resource "google_project_iam_custom_role" "data_engineer" {
   description = "Provides Data Engineers with the permissions required to develop, deploy and maintain data pipelines and supporting GCP resources."
 
   permissions = [
+    # resourceManager
+    "resourcemanager.projects.get",
+    "resourcemanager.projects.list",
+    "resourcemanager.projects.getIamPolicy",
+    "resourcemanager.projects.setIamPolicy",
+    "resourcemanager.projects.delete",
+    "resourcemanager.projects.move",
+    "resourcemanager.projects.update",
+    "resourcemanager.projects.undelete",
+
     # BigQuery
     "bigquery.config.get",
     "bigquery.datasets.create",

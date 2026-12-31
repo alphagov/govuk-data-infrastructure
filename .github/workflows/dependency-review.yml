@@ -7,4 +7,4 @@ permissions:
 jobs:
   dependency-review:
     name: Dependency Review scan
-    uses: alphagov/govuk-infrastructure/.github/workflows/dependency-review.yml@6cf2f7d8c237820733f8b21d14c4264d38f95653 # main
+    uses: alphagov/govuk-infrastructure/.github/workflows/dependency-review.yml@f788631f0b8834de3ab366662eeaf59afd27702e # main
